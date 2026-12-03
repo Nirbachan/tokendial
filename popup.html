@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; padding: 16px; background: #16181b; color: #e8eaed;
+         font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  h1 { font-size: 16px; margin: 0 0 2px; }
+  .tag { color: #9aa0a6; font-size: 12px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: #1f2226; border-radius: 10px; padding: 10px; }
+  .num { font-size: 20px; font-weight: 700; color: #22c55e; }
+  .lbl { color: #9aa0a6; font-size: 11px; }
+  .mix { margin-top: 12px; height: 8px; border-radius: 4px; overflow: hidden; display: flex; background: #1f2226; }
+  .mix div { height: 100%; }
+  .legend { display: flex; justify-content: space-between; color: #9aa0a6; font-size: 11px; margin-top: 4px; }
+  button { margin-top: 14px; width: 100%; background: none; color: #9aa0a6; border: 1px solid #2a2d31;
+           border-radius: 8px; padding: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>TokenDial</h1>
+  <div class="tag">Turn down the tokens. Keep the intelligence.</div>
+  <div class="grid">
+    <div class="stat"><div class="num" id="prompts">0</div><div class="lbl">prompts checked</div></div>
+    <div class="stat"><div class="num" id="rightPct">0%</div><div class="lbl">sent on right-sized model</div></div>
+    <div class="stat"><div class="num" id="applied">0</div><div class="lbl">suggestions applied</div></div>
+    <div class="stat"><div class="num" id="overruled">0</div><div class="lbl">sent bigger than needed</div></div>
+  </div>
+  <div class="mix"><div id="mH" style="background:#22c55e"></div><div id="mS" style="background:#3b82f6"></div><div id="mO" style="background:#a855f7"></div></div>
+  <div class="legend"><span>Light</span><span>Mid</span><span>Heavy</span></div>
+  <div class="legend" style="margin-top:10px"><span id="sites"></span></div>
+  <button id="reset">Reset stats</button>
+  <script src="popup.js"></script>
+</body>
+</html>

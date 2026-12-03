@@ -1,0 +1,31 @@
+#tokendial-badge {
+  position: fixed; right: 20px; bottom: 110px; z-index: 2147483647;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; max-width: 360px;
+  background: #16181b; color: #e8eaed; border: 1px solid #2a2d31;
+  border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+#tokendial-badge.td-show { opacity: 1; transform: none; pointer-events: auto; }
+#tokendial-badge .td-knob {
+  width: 30px; height: 30px; flex: none; border-radius: 50%; position: relative;
+  background: radial-gradient(circle, #2b2f34 55%, #111 56%);
+  box-shadow: 0 0 0 2px #22c55e55;
+}
+#tokendial-badge[data-state="over"] .td-knob { box-shadow: 0 0 0 2px #22c55e; }
+#tokendial-badge[data-state="under"] .td-knob { box-shadow: 0 0 0 2px #f59e0b; }
+#tokendial-badge .td-needle {
+  position: absolute; left: 50%; top: 4px; width: 2px; height: 11px; margin-left: -1px;
+  background: #22c55e; border-radius: 1px; transform-origin: 50% 11px; transition: transform .3s;
+}
+#tokendial-badge .td-title { font-weight: 600; }
+#tokendial-badge .td-why { color: #9aa0a6; font-size: 11.5px; margin-top: 2px; }
+#tokendial-badge .td-apply {
+  flex: none; background: #22c55e; color: #06210f; border: 0; border-radius: 8px;
+  padding: 6px 10px; font-weight: 600; cursor: pointer;
+}
+#tokendial-badge .td-close {
+  flex: none; background: none; border: 0; color: #9aa0a6; font-size: 16px; cursor: pointer;
+}
